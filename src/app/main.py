@@ -1,10 +1,10 @@
-"""HTTP-шар сервісу: чотири ендпойнти і нічого зайвого."""
+"""HTTP-шар сервісу: ендпойнти черги на консультацію."""
 
 from fastapi import FastAPI, HTTPException
 
 from app import __version__
 from app.config import settings
-from app.models import Item, ItemCreate
+from app.models import Item, ItemCreate, ItemUpdate
 from app.storage import storage
 
 app = FastAPI(title=settings.app_name, version=__version__)
@@ -33,6 +33,14 @@ def create_item(payload: ItemCreate) -> Item:
 @app.get("/items/{item_id}", response_model=Item)
 def get_item(item_id: int) -> Item:
     item = storage.get(item_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Запис не знайдено")
+    return item
+
+
+@app.patch("/items/{item_id}", response_model=Item)
+def update_item(item_id: int, payload: ItemUpdate) -> Item:
+    item = storage.update(item_id, payload)
     if item is None:
         raise HTTPException(status_code=404, detail="Запис не знайдено")
     return item
