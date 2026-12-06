@@ -53,7 +53,7 @@ make lint
 | Метод і шлях | Призначення |
 | --- | --- |
 | `GET /health` | Перевірка стану сервісу та поточної версії |
-| `GET /items` | Отримати весь список записів у черзі |
+| `GET /items` | Отримати список записів у черзі (підтримує `?status=new|in_progress|done` та `?sort=created_at|-created_at`) |
 | `POST /items` | Додати новий запис (`title`, необов'язкові `description` і `status`) |
 | `GET /items/{item_id}` | Отримати один запис за його числовим `id` (або `404`, якщо запису немає) |
 | `PATCH /items/{item_id}` | Частково оновити `title`, `description` або `status` запису (`404`, якщо не знайдено) |
