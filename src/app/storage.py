@@ -41,6 +41,9 @@ class ItemStorage:
         self._items[item_id] = updated
         return updated
 
+    def delete(self, item_id: int) -> bool:
+        return self._items.pop(item_id, None) is not None
+
     def clear(self) -> None:
         self._items.clear()
         self._next_id = 1
