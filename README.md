@@ -46,7 +46,7 @@ make test
 make lint
 ```
 
-`make test` запускає `pytest` (перевіряє `/health`, створення й читання записів у черзі, а також тести до `legacy/pricing.py`), а `make lint` перевіряє код через `ruff`. На Windows без `make` запускайте `.\.venv\Scripts\python.exe -m pytest` та `.\.venv\Scripts\python.exe -m ruff check .`.
+`make test` запускає `pytest` (перевіряє `/health`, створення й читання записів у черзі, а також тести до `legacy/pricing.py`), а `make lint` перевіряє форматування та правила коду через `ruff` (`ruff format --check .` і `ruff check .`). На Windows без `make` запускайте `.\.venv\Scripts\python.exe -m pytest`, `.\.venv\Scripts\python.exe -m ruff format --check .` та `.\.venv\Scripts\python.exe -m ruff check .`.
 
 ## Ендпойнти API
 
@@ -89,7 +89,7 @@ curl -X POST http://127.0.0.1:8000/items \
 - `make install` — створити `.venv` і встановити залежності проєкту разом із dev-інструментами.
 - `make run` — підняти сервіс локально з автоперезапуском (`APP_RELOAD=1`).
 - `make test` — запустити `pytest`.
-- `make lint` — запустити `ruff check .`.
+- `make lint` — перевірити форматування (`ruff format --check .`) та правила лінтера (`ruff check .`).
 - `make build` — зібрати Docker-образ (зараз повертає помилку, бо `Dockerfile` ще є заготовкою).
 - `make clean` — видалити `.venv` та локальні кеші.
 
