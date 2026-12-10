@@ -2,7 +2,7 @@
 
 ## Статус
 
-Запропоновано (посилання на pull request буде додано одразу після відкриття PR)
+Прийнято, https://github.com/yura678/engineering-culture-2026-kn41-vorobei/pull/17
 
 ## Контекст
 
