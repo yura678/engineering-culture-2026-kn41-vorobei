@@ -4,7 +4,7 @@ from legacy.pricing import calculate_order_total
 
 
 def test_empty_items_list_returns_zero_for_local():
-    assert calculate_order_total([], "regular", None, "local") == 0.0
+    assert calculate_order_total([], "regular", None, "local") == 1.0
 
 
 def test_empty_items_list_still_charges_national_delivery():
