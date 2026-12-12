@@ -6,7 +6,7 @@
 # командою, а не здогадками.
 #
 # Обов'язковими в required status checks стоять lint і test. Job build злиття не
-# блокує: він збирає звіт покриття, а на ЛР6 туди ж приїде складання образу.
+# блокує: він збирає звіт покриття і перевіряє складання Docker-образу.
 
 name: CI
 
@@ -73,3 +73,6 @@ jobs:
         with:
           name: coverage-html
           path: htmlcov/
+
+      - name: Образ
+        run: make build
