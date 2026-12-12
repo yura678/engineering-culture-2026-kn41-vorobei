@@ -15,10 +15,10 @@
 Запустити опублікований контейнерний образ із GitHub Container Registry однією командою:
 
 ```bash
-docker run --rm -p 8000:8000 ghcr.io/yura678/engineering-culture-2026-kn41-vorobei:v0.1.0
+docker run --rm -p 8000:8000 -e APP_ENV=production ghcr.io/yura678/engineering-culture-2026-kn41-vorobei:v0.1.1
 ```
 
-Після старту перевірка стану на `http://127.0.0.1:8000/health` повертає `{"status":"ok","version":"0.1.0"}`. На Mac з Apple Silicon додайте `--platform linux/amd64` одразу після `docker run`.
+Після старту перевірка стану на `http://127.0.0.1:8000/health` повертає `{"status":"ok","version":"0.1.1"}`. Змінна `APP_ENV` обов'язкова починаючи з `v0.1.1` — без неї контейнер зупиняється на старті. На Mac з Apple Silicon додайте `--platform linux/amd64` одразу після `docker run`.
 
 ## Швидкий старт
 
@@ -27,6 +27,8 @@ docker run --rm -p 8000:8000 ghcr.io/yura678/engineering-culture-2026-kn41-vorob
 ```bash
 git clone https://github.com/yura678/engineering-culture-2026-kn41-vorobei.git
 cd engineering-culture-2026-kn41-vorobei
+cp .env.example .env
+# Додайте в .env рядок APP_ENV=local
 make run
 ```
 
@@ -38,7 +40,7 @@ make run
 curl http://127.0.0.1:8000/health
 ```
 
-Очікувана відповідь — `{"status":"ok","version":"0.1.0"}`. Якщо порт `8000` зайнятий, змініть `APP_PORT` у локальному `.env`.
+Очікувана відповідь — `{"status":"ok","version":"0.1.1"}`. Якщо порт `8000` зайнятий, змініть `APP_PORT` у локальному `.env`.
 
 На Windows без встановленого `make` той самий запуск виглядає так:
 
@@ -89,7 +91,7 @@ curl -X POST http://127.0.0.1:8000/items \
 | Змінна | За замовчуванням | Що задає |
 | --- | --- | --- |
 | `APP_NAME` | `Starter Service` | Назва сервісу в заголовку OpenAPI та стартовому повідомленні |
-| `APP_ENV` | `local` | Назва середовища запуску (`local`, `test` тощо) |
+| `APP_ENV` | *обов'язкова* | Назва середовища запуску (`local`, `production` тощо); без неї сервер не стартує |
 | `APP_HOST` | `127.0.0.1` | Адреса, на якій слухає `uvicorn` |
 | `APP_PORT` | `8000` | Порт HTTP-сервера |
 | `APP_LOG_LEVEL` | `info` | Рівень логування `uvicorn` |
