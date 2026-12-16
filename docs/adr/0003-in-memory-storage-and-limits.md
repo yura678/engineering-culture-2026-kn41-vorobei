@@ -2,7 +2,7 @@
 
 ## Статус
 
-Прийнято, 16.12.2026
+Прийнято, 16.12.2026, https://github.com/yura678/engineering-culture-2026-kn41-vorobei/pull/37
 
 ## Контекст
 
