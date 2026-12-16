@@ -10,13 +10,24 @@ from datetime import UTC, datetime
 
 from app.models import Item, ItemCreate, ItemUpdate
 
+MAX_ITEMS = 1000
+
+
+class StorageFullError(Exception):
+    """Сховище досягло верхньої межі записів у пам'яті."""
+
 
 class ItemStorage:
-    def __init__(self) -> None:
+    def __init__(self, max_items: int = MAX_ITEMS) -> None:
         self._items: dict[int, Item] = {}
         self._next_id = 1
+        self.max_items = max_items
 
     def add(self, payload: ItemCreate) -> Item:
+        if len(self._items) >= self.max_items:
+            raise StorageFullError(
+                f"Черга заповнена ({self.max_items} записів), видаліть оброблені записи"
+            )
         item = Item(
             id=self._next_id,
             created_at=datetime.now(UTC),
