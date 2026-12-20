@@ -68,6 +68,8 @@ curl http://127.0.0.1:8000/health
 | `PATCH /items/{item_id}` | Частково оновити `title`, `description` або `status` (`404`, якщо немає) |
 | `DELETE /items/{item_id}` | Видалити запис (`204` без тіла або `404`, якщо немає) |
 | `GET /summary` | Текстове зведення записів (вимагає `X-Internal-Key`, `503` без `INTERNAL_API_KEY`) |
+| `GET /reports/summary` | Кількість записів за кожним статусом у JSON |
+| `GET /reports/export.csv` | Експорт записів у CSV і збереження файлу всередині `exports/` (`?filename=items.csv`, `400` для некоректної назви) |
 
 ## Конфігурація
 
@@ -90,7 +92,7 @@ make test
 make lint
 ```
 
-Очікуваний результат `make test`: `73 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, `src/app/archive.py`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
+Очікуваний результат `make test`: `88 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, `src/app/archive.py`, `src/app/reports.py`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
 
 На Windows без `make`:
 
@@ -113,4 +115,5 @@ make lint
   - [Onboarding](docs/onboarding.md)
   - [CI та перевірки](docs/ci.md)
   - [Журнал рев'ю](docs/review-log.md)
-- Робоча угода репозиторію: [CONTRIBUTING.md](CONTRIBUTING.md), історія версій: [CHANGELOG.md](CHANGELOG.md), політика безпеки: [SECURITY.md](SECURITY.md).
+  - [Рев'ю патча звітів CSV](docs/ai-review.md)
+- Контекст для AI-агентів: [AGENTS.md](AGENTS.md), робоча угода репозиторію: [CONTRIBUTING.md](CONTRIBUTING.md), історія версій: [CHANGELOG.md](CHANGELOG.md), політика безпеки: [SECURITY.md](SECURITY.md).
