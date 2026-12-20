@@ -21,6 +21,7 @@ def main() -> None:
         port=settings.port,
         log_level=settings.log_level,
         reload=settings.reload,
+        access_log=False,
     )
 
 
