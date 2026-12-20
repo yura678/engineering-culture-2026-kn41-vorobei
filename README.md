@@ -90,7 +90,7 @@ make test
 make lint
 ```
 
-Очікуваний результат `make test`: `68 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
+Очікуваний результат `make test`: `73 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, `src/app/archive.py`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
 
 На Windows без `make`:
 
@@ -106,6 +106,7 @@ make lint
 - Вихідні файли в репозиторії: [docs/](docs/)
   - [Runbook](docs/runbook.md)
   - [Надійність і SLO](docs/slo.md)
+  - [Постмортем 2026-12-20](docs/postmortems/2026-12-20-items-500.md)
   - [Відкат релізу](docs/rollback.md)
   - [Безпека сервісу](docs/security.md)
   - [Архітектурні рішення (ADR 0001–0003)](docs/adr/0003-in-memory-storage-and-limits.md)

@@ -65,6 +65,39 @@ grep '"status": 404' service.log | head -3
 grep '"request_id": "<id>"' service.log
 ```
 
+## Інцидент: масові відповіді 500
+
+1. Перевірте лічильник `errors_total` і живість сервісу (для запуску з вихідного коду):
+
+```bash
+curl -sf http://127.0.0.1:8000/metrics
+python3 tools/healthcheck.py http://127.0.0.1:8000
+```
+
+`tools/healthcheck.py` перевіряє лише `GET /health` і поверне `0`, навіть коли `GET /items` або `GET /summary` відповідають `500`. На збій указують `errors_total > 0` у `/metrics` та рядки `"status": 500` у логах.
+
+2. Знайдіть час першої помилки, кількість `5xx` і клас винятку в лозі:
+
+```bash
+grep '"status": 500' service.log | head -3
+grep -c '"status": 500' service.log
+```
+
+3. Зупиніть падіння в окремій гілці `fix/` через pull request: вимкніть проблемний виклик або відкотіть останню зміну:
+
+```bash
+git log --oneline -5 main
+git switch -c fix/<назва> main
+git revert --no-edit <commit_sha>
+```
+
+4. Після злиття й перезапуску з `main` підтвердьте відновлення довгим прогоном (понад `90` с для перевірки часових вікон):
+
+```bash
+python3 tools/healthcheck.py http://127.0.0.1:8000
+python3 tools/load.py --seconds 120
+```
+
 ## Як відкотити реліз
 
 Повний порядок відкату описано в [docs/rollback.md](rollback.md). Перша команда, з якої починається повернення попередньої робочої версії `v0.1.0`:
