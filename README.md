@@ -61,6 +61,7 @@ curl http://127.0.0.1:8000/health
 | Метод і шлях | Призначення |
 | --- | --- |
 | `GET /health` | Стан сервісу та поточна версія |
+| `GET /metrics` | Лічильники запитів, кодів відповіді, `5xx` і серверний `duration_ms_p95` |
 | `GET /items` | Список записів (`?status=new\|in_progress\|done`, `?sort=created_at\|-created_at`) |
 | `POST /items` | Створити запис (`title`, необов'язкові `description` і `status`; `409` при заповненні черги) |
 | `GET /items/{item_id}` | Отримати запис за `id` (`404`, якщо немає) |
@@ -89,7 +90,7 @@ make test
 make lint
 ```
 
-Очікуваний результат `make test`: `63 passed` (`pytest` перевіряє `/health`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
+Очікуваний результат `make test`: `68 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
 
 На Windows без `make`:
 
@@ -104,6 +105,7 @@ make lint
 - Сайт документації (GitHub Pages): https://yura678.github.io/engineering-culture-2026-kn41-vorobei/
 - Вихідні файли в репозиторії: [docs/](docs/)
   - [Runbook](docs/runbook.md)
+  - [Надійність і SLO](docs/slo.md)
   - [Відкат релізу](docs/rollback.md)
   - [Безпека сервісу](docs/security.md)
   - [Архітектурні рішення (ADR 0001–0003)](docs/adr/0003-in-memory-storage-and-limits.md)
