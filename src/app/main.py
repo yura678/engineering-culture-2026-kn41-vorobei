@@ -1,23 +1,80 @@
 """HTTP-шар сервісу: ендпойнти черги на консультацію."""
 
-from fastapi import FastAPI, HTTPException, Response
+import time
+import uuid
+
+from fastapi import FastAPI, HTTPException, Request, Response
 
 from app import __version__
 from app.config import settings
 from app.models import Item, ItemCreate, ItemStatus, ItemUpdate
+from app.observability import log_event, metrics, request_id_var
 from app.storage import StorageFullError, storage
 from app.summary import router as summary_router
 
 app = FastAPI(title=settings.app_name, version=__version__, lifespan=settings.lifespan)
 
-print(f"Стартує {settings.app_name}, оточення {settings.app_env}")
+log_event(
+    "info",
+    "service.start",
+    app_name=settings.app_name,
+    app_env=settings.app_env,
+    version=__version__,
+)
 app.include_router(summary_router)
+
+
+@app.middleware("http")
+async def request_logging_middleware(request: Request, call_next):
+    request_id = uuid.uuid4().hex[:8]
+    token = request_id_var.set(request_id)
+    started = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception as exc:
+        duration_ms = round((time.perf_counter() - started) * 1000, 2)
+        metrics.record(500, duration_ms)
+        log_event(
+            "error",
+            "request",
+            request_id=request_id,
+            method=request.method,
+            path=request.url.path,
+            status=500,
+            duration_ms=duration_ms,
+            error=type(exc).__name__,
+        )
+        raise
+    finally:
+        request_id_var.reset(token)
+
+    duration_ms = round((time.perf_counter() - started) * 1000, 2)
+    status = response.status_code
+    level = "error" if status >= 500 else "warning" if status >= 400 else "info"
+    metrics.record(status, duration_ms)
+    log_event(
+        level,
+        "request",
+        request_id=request_id,
+        method=request.method,
+        path=request.url.path,
+        status=status,
+        duration_ms=duration_ms,
+    )
+    response.headers["X-Request-ID"] = request_id
+    return response
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
     """Проста перевірка живості. Потрібна пайплайну і моніторингу."""
     return {"status": "ok", "version": __version__}
+
+
+@app.get("/metrics")
+def get_metrics() -> dict[str, object]:
+    """Лічильники запитів і затримка p95 у пам'яті процесу."""
+    return metrics.snapshot()
 
 
 @app.get("/items", response_model=list[Item])
@@ -41,7 +98,7 @@ def create_item(payload: ItemCreate) -> Item:
         item = storage.add(payload)
     except StorageFullError as err:
         raise HTTPException(status_code=409, detail=str(err)) from err
-    print(f"Створено запис {item.id}")
+    log_event("info", "item.created", item_id=item.id)
     return item
 
 
