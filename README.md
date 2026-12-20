@@ -117,4 +117,6 @@ make lint
   - [Журнал рев'ю](docs/review-log.md)
   - [Рев'ю патча звітів CSV](docs/ai-review.md)
   - [Журнал роботи з асистентом](docs/ai-log/2026-12-20-items-search.md)
+  - [Метрики репозиторію](docs/metrics.md)
+  - [Ретро за семестр](docs/retro.md)
 - Контекст для AI-агентів: [AGENTS.md](AGENTS.md), робоча угода репозиторію: [CONTRIBUTING.md](CONTRIBUTING.md), історія версій: [CHANGELOG.md](CHANGELOG.md), політика безпеки: [SECURITY.md](SECURITY.md).
