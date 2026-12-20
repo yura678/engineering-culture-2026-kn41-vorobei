@@ -62,7 +62,7 @@ curl http://127.0.0.1:8000/health
 | --- | --- |
 | `GET /health` | Стан сервісу та поточна версія |
 | `GET /metrics` | Лічильники запитів, кодів відповіді, `5xx` і серверний `duration_ms_p95` |
-| `GET /items` | Список записів (`?status=new\|in_progress\|done`, `?sort=created_at\|-created_at`) |
+| `GET /items` | Список записів (`?status=new\|in_progress\|done`, `?q=текст`, `?sort=created_at\|-created_at`) |
 | `POST /items` | Створити запис (`title`, необов'язкові `description` і `status`; `409` при заповненні черги) |
 | `GET /items/{item_id}` | Отримати запис за `id` (`404`, якщо немає) |
 | `PATCH /items/{item_id}` | Частково оновити `title`, `description` або `status` (`404`, якщо немає) |
@@ -92,7 +92,7 @@ make test
 make lint
 ```
 
-Очікуваний результат `make test`: `88 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, `src/app/archive.py`, `src/app/reports.py`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
+Очікуваний результат `make test`: `92 passed` (`pytest` перевіряє `/health`, `/metrics`, JSON-логування, `tools/healthcheck.py`, `src/app/archive.py`, `src/app/reports.py`, пошук `q`, CRUD і ліміти черги, `GET /summary` та `legacy/pricing.py`). Очікуваний результат `make lint`: перевірки форматування `ruff format --check .` і правил `ruff check .` проходять без помилок (`All checks passed!`).
 
 На Windows без `make`:
 
@@ -116,4 +116,5 @@ make lint
   - [CI та перевірки](docs/ci.md)
   - [Журнал рев'ю](docs/review-log.md)
   - [Рев'ю патча звітів CSV](docs/ai-review.md)
+  - [Журнал роботи з асистентом](docs/ai-log/2026-12-20-items-search.md)
 - Контекст для AI-агентів: [AGENTS.md](AGENTS.md), робоча угода репозиторію: [CONTRIBUTING.md](CONTRIBUTING.md), історія версій: [CHANGELOG.md](CHANGELOG.md), політика безпеки: [SECURITY.md](SECURITY.md).

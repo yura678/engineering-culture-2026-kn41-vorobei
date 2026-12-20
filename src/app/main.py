@@ -82,6 +82,7 @@ def get_metrics() -> dict[str, object]:
 @app.get("/items", response_model=list[Item])
 def list_items(
     status: ItemStatus | None = None,
+    q: str | None = None,
     sort: str = "created_at",
 ) -> list[Item]:
     newest_first = sort.startswith("-")
@@ -91,6 +92,10 @@ def list_items(
     items = storage.list_all()
     if status is not None:
         items = [item for item in items if item.status == status]
+    query = (q or "").strip()
+    if query:
+        needle = query.casefold()
+        items = [item for item in items if needle in item.title.casefold()]
     return sorted(items, key=lambda item: item.created_at, reverse=newest_first)
 
 
